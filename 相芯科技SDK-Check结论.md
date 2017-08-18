@@ -18,6 +18,41 @@
   |相芯SDK|  10min |  较热，比自带软件热，与快手一个水平
 
 ### 线程测试：
-  在开启FUDualInputToTextureExampleActivity 的情况下，一直有一个GLThread线程运行。
-  . 退出此界面
+  在开启FUDualInputToTextureExampleActivity 的情况下，有一个GLThread线程运行。
+  * 在拍摄时： 线程一直在运行，消耗uTime 
+  * 退出此页面:GLThread立即消失
+  * 后台运行：GLThread的status从runnable状态变为wait,并不消耗uTime
   
+  结论是符合预期
+
+### 启动速度测试：
+   在清空任务栈所有任务的情况下：
+  |机型 |  Android版本| 时长| 
+  |:--:|:--:|:--:|
+  |华为荣耀8 | 7.0| 700ms |
+  |nubia n513j | 5.1.1 |
+  |nexus 7 | 4.4 |  
+
+### 启动速度竞品对比，华为荣耀8：
+
+ 方法：通过手机抓取ActivityManager 在启动Activity时的显示：
+
+  | 竞品 |  时长 |
+  |:---:|:---:|
+  快手|  
+  相芯科技| 没有快手快
+  Camera360 |
+
+  结论：因为快手默认不加入表情，比相芯快情理之中
+
+### 内存：
+ 测试方法： 打开摄像页面，20秒后退出，之后立即再进入，往复3次
+
+ 结论： 内存平稳，没有泄漏，但是此Activity在finish后并没有立即回收，在monitor中gc两次才有回收。这里可能是会占有内存
+
+### 适配性：
+  Nexus7上，摄像页面不能全屏，但本身nexus7是小众机型，可忽略。拍摄页面不能横屏
+
+结论：
+   相芯科技的SDK,性能与竞品相近，内存与cpu使用率稳定，可以使用
+ 
