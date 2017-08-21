@@ -1,5 +1,7 @@
 相芯科技SDK Check调研：
 
+   本文是对相芯科技美颜SDK的综合评估，评测主体为Demo中的FUDualInputToTextureExampleActivity；所有竞品对比，机型均为华为荣耀8
+
 ### 发热测试
 
  #### 发热感官测试：
@@ -17,6 +19,8 @@
   | 快手    |10min |  较热，比自带软件热
   |相芯SDK |  10min |  较热，比自带软件热，与快手一个水平
 
+<br>
+结论： 发热基本与竞品一个水平，不会影响接入
 
 ### 线程测试：
   在开启FUDualInputToTextureExampleActivity 的情况下，有一个GLThread线程运行。
@@ -24,20 +28,19 @@
   * 退出此页面:GLThread立即消失
   * 后台运行：GLThread的status从runnable状态变为wait,并不消耗uTime
   
-  结论：符合预期
+  结论：符合预期,没有线程过度消耗的情况。
 
 ### 启动速度测试：
 
- 测试方法：通过手机抓取ActivityManager 在启动Activity时的显示：
+ 测试方法：均是在手机没有开启其他任务，且各App均是第一次打开Camera页，通过手机抓取ActivityManager 在启动Activity时的显示：
 
-   在清空任务栈所有任务的情况下：
   |机型 |  Android版本 | 时长 | 
   |:--:|:--:|:--:|
   |华为荣耀8 | 7.0| 738ms |
   |nubia n513j | 5.1.1 | 963ms
   |nexus 7 | 4.4 | 1s238ms
 
-### 启动速度竞品对比，华为荣耀8：
+### 启动速度竞品对比
 
   | 竞品 |  时长 | 解释
   |:---:|:---:|:--:|
