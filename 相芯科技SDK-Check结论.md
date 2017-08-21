@@ -2,7 +2,7 @@
 
    本文是对相芯科技美颜SDK的综合评估，评测主体为Demo中的FUDualInputToTextureExampleActivity；所有竞品对比，机型均为华为荣耀8
 
-### **发热测试**
+### 发热测试
 
  #### 发热感官测试：
   |  测试机型 | Android版本|  时间 |  感官结果  |
